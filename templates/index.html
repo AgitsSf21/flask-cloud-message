@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Buku Tamu Undangan</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background-image: url("/static/nikahan.png");
+            margin: 0;
+            padding: 40px;
+        }
+
+        h1 {
+            font-size: 28px;
+            color: #222;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        form {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        input[type=text] {
+            padding: 12px;
+            margin: 5px;
+            width: 250px;
+            border-radius: 8px;
+            border: 1px solid #bbb;
+            font-size: 16px;
+        }
+
+        button {
+            background-color: #007bff;
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            font-size: 16px;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #0056b3;
+        }
+
+        ul {
+            list-style: none;
+            padding: 0;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        li {
+            background: white;
+            margin: 10px 0;
+            padding: 15px 20px;
+            border-radius: 10px;
+            box-shadow: 0 3px 6px rgba(0, 0, 0, 0.1);
+            font-size: 18px;
+        }
+
+        a {
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .edit {
+            color: #28a745;
+            margin-left: 10px;
+        }
+
+        .delete {
+            color: #dc3545;
+            margin-left: 5px;
+        }
+
+        .search-box {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .search-box input {
+            width: 300px;
+        }
+
+        h2 {
+            text-align: center;
+            color: #333;
+            margin-top: 40px;
+        }
+    </style>
+</head>
+<body>
+    <h1>📖 Buku Tamu Undangan</h1>
+
+    <form action="/add" method="post">
+        <input type="text" name="name" placeholder="Nama lengkap" required>
+        <input type="text" name="message" placeholder="Tulis pesan di sini..." required>
+        <button type="submit">Tambah</button>
+    </form>
+
+    <div class="search-box">
+        <form action="/search" method="get">
+            <input type="text" name="q" placeholder="Cari nama atau pesan..." required>
+            <button type="submit">Cari</button>
+        </form>
+    </div>
+
+    <h2>Daftar Tamu</h2>
+
+    <ul>
+        {% for entry in entries %}
+        <li>
+            <b>{{ entry.name }}</b>: {{ entry.message }}
+            <a class="edit" href="/edit/{{ entry.id }}">Edit</a> |
+            <a class="delete" href="/delete/{{ entry.id }}">Hapus</a>
+        </li>
+        {% else %}
+        <li><i>Belum ada pesan yang tersimpan.</i></li>
+        {% endfor %}
+    </ul>
+</body>
+</html>
