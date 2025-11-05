@@ -1,6 +1,8 @@
 from flask import Flask, jsonify, request, render_template, redirect, url_for
 import json
 import os
+from datetime import datetime
+
 
 app = Flask(__name__)
 
@@ -28,12 +30,19 @@ entries = load_entries()
 def index():
     return render_template('index.html', entries=entries)
 
-# Tambah data
+# Tambah data dengan waktu otomatis
 @app.route('/add', methods=['POST'])
 def add_entry():
     name = request.form['name']
     message = request.form['message']
-    entry = {'id': len(entries) + 1, 'name': name, 'message': message}
+    
+    entry = {
+        'id': len(entries) + 1,
+        'name': name,
+        'message': message,
+        'time': datetime.now().strftime("%d %B %Y, %H:%M")  # ✅ waktu otomatis
+    }
+
     entries.append(entry)
     save_entries(entries)
     return redirect(url_for('index'))
@@ -59,10 +68,25 @@ def edit_entry(entry_id):
     if request.method == 'POST':
         entry['name'] = request.form['name']
         entry['message'] = request.form['message']
+        entry['time'] = datetime.now().strftime("%d %B %Y, %H:%M")  # ✅ update waktu edit
         save_entries(entries)
         return redirect(url_for('index'))
 
     return render_template('edit.html', entry=entry)
+
+# 🔍 Fitur pencarian tamu
+@app.route('/search')
+def search():
+    q = request.args.get('q', '').lower()
+    entries = load_entries()  # Ambil data terbaru dari file
+
+    # Cari nama yang mengandung kata pencarian (tidak case sensitive)
+    results = [e for e in entries if q in e['name'].lower()]
+
+    if not results:
+        return render_template('index.html', entries=[], message=f'Tamu "{q}" tidak ditemukan')
+
+    return render_template('index.html', entries=results, message=f'Hasil pencarian untuk "{q}"')
 
 # API: tampilkan data dalam format JSON
 @app.route('/api/entries', methods=['GET'])

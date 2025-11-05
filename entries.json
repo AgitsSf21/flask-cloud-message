@@ -1,17 +1,20 @@
 [
     {
         "id": 1,
-        "name": "agits",
-        "message": "ganteng"
+        "name": "Agits",
+        "message": "Selamat",
+        "time": "05 November 2025, 13:05"
     },
     {
         "id": 2,
         "name": "Agri",
-        "message": "ganteng"
+        "message": "Selamat",
+        "time": "05 November 2025, 13:05"
     },
     {
         "id": 3,
         "name": "Andri",
-        "message": "ganteng"
+        "message": "Selamat",
+        "time": "05 November 2025, 13:05"
     }
 ]
